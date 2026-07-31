@@ -31,12 +31,12 @@ test("server-renders the playable campaign shell", async () => {
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
 
   const html = await response.text();
-  assert.match(html, /<title>余烬王冠｜原创回合制战棋<\/title>/i);
+  assert.match(html, /<title>余烬王冠｜霜河的黎明<\/title>/i);
   assert.match(html, /余烬王冠/);
-  assert.match(html, /击败赤鸦统领/);
-  assert.match(html, /结束回合/);
-  assert.match(html, /重新开始/);
-  assert.match(html, /aria-label="战场"/);
+  assert.match(html, /霜河的黎明/);
+  assert.match(html, /击败瓦林/);
+  assert.match(html, /败北条件：凯尔战败/);
+  assert.match(html, /og:image/);
   assert.doesNotMatch(html, /codex-preview|react-loading-skeleton|Building your site/i);
 });
 
@@ -47,11 +47,19 @@ test("removes disposable starter UI and keeps game metadata", async () => {
     readFile(new URL("../package.json", import.meta.url), "utf8"),
   ]);
 
+  assert.match(page, /forecastCombat/);
+  assert.match(page, /resolveCombat/);
   assert.match(page, /simulateEnemyTurn/);
-  assert.match(page, /weaponBonus/);
-  assert.match(page, /prefers-reduced-motion|result-overlay/);
+  assert.match(page, /weaponAdvantage/);
+  assert.match(page, /performTalk/);
+  assert.match(page, /seizeGate/);
+  assert.match(page, /开始战斗/);
+  assert.match(page, /dynamic = "force-static"/);
   assert.match(layout, /lang="zh-CN"/);
   assert.match(layout, /themeColor:\s*"#121a23"/);
+  assert.match(layout, /openGraph/);
+  assert.match(layout, /og\.png/);
   assert.doesNotMatch(packageJson, /react-loading-skeleton/);
-  await assert.rejects(access(new URL("../app/_sites-preview", templateRoot)));
+  await assert.rejects(access(new URL("app/_sites-preview", templateRoot)));
+  await access(new URL("public/og.png", templateRoot));
 });
