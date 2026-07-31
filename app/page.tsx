@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo, useState } from "react";
 
+export const dynamic = "force-static";
+
 type Side = "allies" | "enemies";
 type Weapon = "sword" | "lance" | "axe" | "bow" | "magic";
 type Terrain = "plain" | "forest" | "fort" | "water" | "bridge" | "mountain";
